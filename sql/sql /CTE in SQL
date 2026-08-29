@@ -1,1 +1,48 @@
+-- Define the CTE to calculate sales summary per salesperson
+WITH Sales_CTE 
+AS
+(
+    SELECT 
+        [EmployeeKey],
+        SUM([TotalProductCost]) AS TotalSales,
+        MAX(OrderDate) AS MaxOrderDate,
+        COUNT([OrderQuantity]) AS OrderCount
+    FROM FactResellerSales
+    WHERE [EmployeeKey]IS NOT NULL
+    GROUP BY [EmployeeKey]
+)
+-- Outer query joins CTE results with employee details
+SELECT 
+    e.FirstName + ' ' + e.LastName AS SalesPerson,
+    s.TotalSales,
+    s.OrderCount,
+    s.MaxOrderDate
+FROM Sales_CTE s
+JOIN DimEmployee e ON s.EmployeeKey = e.EmployeeKey
+ORDER BY s.TotalSales DESC;
+
+
+###  Results
+
+| SalesPerson | TotalSales | OrderCount | MaxOrderDate |
+|-------------|------------|------------|--------------|
+| Shu Ito | 6,589,408.73 | 4,545 | 2013-11-29 |
+| José Saraiva | 5,899,710.38 | 4,437 | 2013-11-29 |
+| Ranjit Varkey Chudukatil | 4,547,704.20 | 3,419 | 2013-11-29 |
+| David Campbell | 3,662,619.72 | 2,247 | 2013-11-29 |
+| Garrett Vargas | 3,629,418.03 | 3,284 | 2013-11-29 |
+| Pamela Ansman-Wolfe | 3,199,986.57 | 2,064 | 2013-11-29 |
+| Tete Mensa-Annan | 2,373,027.50 | 1,893 | 2013-11-29 |
+| Rachel Valdez | 1,886,510.99 | 1,721 | 2013-11-29 |
+| Lynn Tsoflias | 1,509,765.37 | 1,468 | 2013-11-29 |
+| Stephen Jiang | 1,153,617.46 | 792 | 2013-11-29 |
+| Amy Alberts | 737,293.63 | 584 | 2013-10-29 |
+| Syed Abbas | 193,290.89 | 245 | 2013-11-29 |
+
+###  Key Insights
+
+- **Top Performer**: Shu Ito with **$6.59M** in total sales
+- **Highest Order Volume**: Shu Ito also has the most orders (4,545)
+- **Average Order Value**: Ranges from ~$600 to $1,500 per order
+- **Latest Activity**: Most salespersons had orders through November 2013
 
