@@ -1,1 +1,13 @@
+# show Graphic
+import pandas as pd
+import pandasgui as pg
+
+df = pd.read_csv(r'D:\Coursera\Udemy\bython-Tehran University\Boston.csv')
+pg.show(df)
+
+
+
+
+
+
 
