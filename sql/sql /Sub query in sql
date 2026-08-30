@@ -1,1 +1,18 @@
+#select [ProductID],[ProductName],[UnitPrice],[CategoryID],[UnitsInStock]
+#from [dbo].[Products]
+#where [UnitPrice] = ( select min ( [UnitPrice])
+                      # from [dbo].[Products])
+
+
+#33	Geitost	2.50	4	112
+
+
+# User Analytics Query
+
+This query retrieves active users over 18:
+
+select [ProductID],[ProductName],[UnitPrice],[CategoryID],[UnitsInStock]
+from [dbo].[Products]
+where [UnitPrice] = ( select min ( [UnitPrice])
+                       from [dbo].[Products])
 
